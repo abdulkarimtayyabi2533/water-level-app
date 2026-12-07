@@ -1,30 +1,30 @@
 :root {
-  /* Clean Dark Slate / Navy Surfaces */
-  --bg-canvas: #0b101b;
-  --bg-panel: #111827;
-  --bg-inset: #0d1422;
-  --bg-hover: rgba(255, 255, 255, 0.035);
+  /* Clean Professional White / Light Surfaces */
+  --bg-canvas: #ffffff;
+  --bg-panel: #f8fafc;
+  --bg-inset: #f1f5f9;
+  --bg-hover: rgba(15, 23, 42, 0.04);
 
   /* Subtle Borders */
-  --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-panel: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-panel: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.22);
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --text-faint: #64748b;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-faint: #94a3b8;
 
   /* Water & Telemetry Accents */
-  --accent-water: #06b6d4;
-  --accent-water-bright: #22d3ee;
-  --accent-water-deep: #0284c7;
-  --accent-water-bg: rgba(6, 182, 212, 0.1);
-  --accent-water-border: rgba(6, 182, 212, 0.3);
+  --accent-water: #0284c7;
+  --accent-water-bright: #0ea5e9;
+  --accent-water-deep: #0369a1;
+  --accent-water-bg: rgba(2, 132, 199, 0.08);
+  --accent-water-border: rgba(2, 132, 199, 0.28);
 
   /* Semantic Status */
   --status-ok: #10b981;
