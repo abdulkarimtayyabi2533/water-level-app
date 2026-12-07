@@ -752,25 +752,25 @@
 }
 
 .btn-motor.start {
-  background: rgba(16, 185, 129, 0.14);
-  border-color: rgba(16, 185, 129, 0.4);
-  color: #6ee7b7;
+  background: #059669;
+  border-color: #047857;
+  color: #ffffff;
 }
 
 .btn-motor.start:hover:not(:disabled) {
-  background: rgba(16, 185, 129, 0.24);
-  border-color: #10b981;
+  background: #047857;
+  border-color: #065f46;
 }
 
 .btn-motor.stop {
-  background: rgba(239, 68, 68, 0.14);
-  border-color: rgba(239, 68, 68, 0.4);
-  color: #fca5a5;
+  background: #dc2626;
+  border-color: #b91c1c;
+  color: #ffffff;
 }
 
 .btn-motor.stop:hover:not(:disabled) {
-  background: rgba(239, 68, 68, 0.24);
-  border-color: #ef4444;
+  background: #b91c1c;
+  border-color: #991b1b;
 }
 
 .btn-motor:disabled {
