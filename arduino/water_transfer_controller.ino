@@ -162,20 +162,31 @@ void loop() {
     json += "}";
 
     espSerial.println(json);
+    Serial.println(json); // Also emit over USB Serial for OTG / Web Serial
     lastSampleMs = now;
   }
 
-  // 4. Handle incoming START/STOP commands from ESP8266
+  // 4. Handle incoming START/STOP commands from ESP8266 or USB OTG Serial
   if (espSerial.available()) {
-    String cmd = espSerial.readStringUntil('\n');
-    cmd.trim();
-    if (cmd == "CMD:START:MANUAL" || cmd == "CMD:START:AUTO") {
-      autoMode = cmd.endsWith("AUTO");
-      if (tank1Percent > THRESH_TANK1_MIN_SAFE_PCT && tank2Percent < THRESH_TANK2_FULL_PCT) {
-        setMotorRelay(true, "Running");
-      }
-    } else if (cmd == "CMD:STOP") {
-      setMotorRelay(false, "Manual Operator Stop");
+    handleSerialCommand(espSerial.readStringUntil('\n'));
+  }
+  if (Serial.available()) {
+    handleSerialCommand(Serial.readStringUntil('\n'));
+  }
+}
+
+void handleSerialCommand(String cmd) {
+  cmd.trim();
+  if (cmd == "CMD:START:MANUAL" || cmd == "CMD:START:AUTO") {
+    autoMode = cmd.endsWith("AUTO");
+    if (tank1Percent > THRESH_TANK1_MIN_SAFE_PCT && tank2Percent < THRESH_TANK2_FULL_PCT) {
+      setMotorRelay(true, "Running");
     }
+  } else if (cmd == "CMD:STOP") {
+    setMotorRelay(false, "Manual Operator Stop");
+  } else if (cmd == "CMD:MODE:AUTO") {
+    autoMode = true;
+  } else if (cmd == "CMD:MODE:MANUAL") {
+    autoMode = false;
   }
 }

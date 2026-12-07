@@ -66,6 +66,7 @@ export function HardwareIntegrationModal({
                 onChange={(e) => setMode(e.target.value)}
               >
                 <option value={COMM_MODE.SIMULATION}>Simulation Mode (No Hardware)</option>
+                <option value={COMM_MODE.HARDWARE_USB}>Arduino USB OTG (Direct Serial)</option>
                 <option value={COMM_MODE.HARDWARE_REST}>ESP32 / ESP8266 REST API (HTTP JSON)</option>
                 <option value={COMM_MODE.HARDWARE_WS}>ESP32 / ESP8266 WebSocket Stream</option>
               </select>

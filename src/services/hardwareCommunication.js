@@ -18,6 +18,7 @@ export const COMM_MODE = {
   SIMULATION: 'SIMULATION',
   HARDWARE_REST: 'HARDWARE_REST',
   HARDWARE_WS: 'HARDWARE_WS',
+  HARDWARE_USB: 'HARDWARE_USB',
 };
 
 export const CONNECTION_STATE = {
@@ -191,6 +192,27 @@ export class HardwareCommunicationService {
       this.ws.close();
       this.ws = null;
     }
+    this.stopUsbSerial();
+  }
+
+  async stopUsbSerial() {
+    this.usbReading = false;
+    try {
+      if (this.usbReader) {
+        await this.usbReader.cancel();
+        this.usbReader = null;
+      }
+      if (this.usbWriter) {
+        await this.usbWriter.close();
+        this.usbWriter = null;
+      }
+      if (this.usbPort) {
+        await this.usbPort.close();
+        this.usbPort = null;
+      }
+    } catch {
+      // Ignore cleanup errors on disconnect
+    }
   }
 
   setMode(newMode, customEndpointConfig) {
@@ -222,6 +244,66 @@ export class HardwareCommunicationService {
       this.startRestPolling();
     } else if (newMode === COMM_MODE.HARDWARE_WS) {
       this.startWebSocket();
+    } else if (newMode === COMM_MODE.HARDWARE_USB) {
+      this.startUsbSerial();
+    }
+  }
+
+  async startUsbSerial() {
+    if (typeof navigator === 'undefined' || !('serial' in navigator)) {
+      this.setConnectionStatus(
+        CONNECTION_STATE.ERROR,
+        'Web Serial API is not supported in this browser. Use Chrome on Android/Desktop.'
+      );
+      return;
+    }
+
+    this.setConnectionStatus(
+      CONNECTION_STATE.CONNECTING,
+      'Select Arduino Uno USB OTG port...'
+    );
+
+    try {
+      const port = await navigator.serial.requestPort();
+      await port.open({ baudRate: 115200 });
+      this.usbPort = port;
+      this.usbWriter = port.writable.getWriter();
+      this.usbReading = true;
+
+      this.setConnectionStatus(CONNECTION_STATE.CONNECTED, null);
+
+      const decoder = new TextDecoderStream();
+      port.readable.pipeTo(decoder.writable).catch(() => {});
+      const reader = decoder.readable.getReader();
+      this.usbReader = reader;
+
+      let buffer = '';
+      while (this.usbReading) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        if (!value) continue;
+        buffer += value;
+        const lines = buffer.split('\n');
+        buffer = lines.pop() || '';
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line.startsWith('{')) continue;
+          try {
+            const parsed = JSON.parse(line);
+            const normalized = normalizeHardwarePayload(parsed);
+            this.telemetrySubscribers.forEach((cb) => cb(normalized));
+          } catch {
+            // Ignore partial/malformed serial lines
+          }
+        }
+      }
+    } catch (err) {
+      if (this.mode === COMM_MODE.HARDWARE_USB) {
+        this.setConnectionStatus(
+          CONNECTION_STATE.ERROR,
+          `USB OTG connection failed: ${err.message}`
+        );
+      }
     }
   }
 
@@ -327,6 +409,19 @@ export class HardwareCommunicationService {
     if (this.mode === COMM_MODE.HARDWARE_WS && this.ws?.readyState === WebSocket.OPEN) {
       this.ws.send(JSON.stringify({ type: 'MOTOR_CMD', command, mode }));
       return { ok: true };
+    }
+
+    if (this.mode === COMM_MODE.HARDWARE_USB && this.usbWriter) {
+      try {
+        const serialCmd =
+          command === 'START'
+            ? `CMD:START:${mode === 'AUTO' ? 'AUTO' : 'MANUAL'}\n`
+            : 'CMD:STOP\n';
+        await this.usbWriter.write(new TextEncoder().encode(serialCmd));
+        return { ok: true };
+      } catch (err) {
+        return { ok: false, error: `USB Serial write failed: ${err.message}` };
+      }
     }
 
     try {
