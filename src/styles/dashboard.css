@@ -319,11 +319,11 @@
 
 .tank-vessel {
   position: relative;
-  width: 112px;
-  height: 146px;
+  width: 132px;
+  height: 185px;
   flex-shrink: 0;
   border-radius: 10px;
-  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border: 1.5px solid rgba(15, 23, 42, 0.16);
   background: var(--bg-inset);
   overflow: hidden;
 }
@@ -493,10 +493,10 @@
 .mob-tank-bar {
   position: relative;
   width: 100%;
-  height: 132px;
-  border-radius: 10px;
+  height: 190px;
+  border-radius: 12px;
   background: linear-gradient(180deg, #060a12 0%, #09101d 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  border: 1.5px solid rgba(15, 23, 42, 0.18);
   box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.65);
   overflow: hidden;
 }
@@ -1086,8 +1086,8 @@
   }
 
   .tank-vessel {
-    width: 84px;
-    height: 118px;
+    width: 100px;
+    height: 150px;
   }
 
   .safety-strip {
