@@ -735,6 +735,8 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+  position: relative;
+  z-index: 1;
 }
 
 .btn-motor {
@@ -748,29 +750,29 @@
   border: 1px solid var(--border-panel);
   font-size: 14px;
   font-weight: 600;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .btn-motor.start {
-  background: #059669;
-  border-color: #047857;
-  color: #ffffff;
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #059669;
 }
 
 .btn-motor.start:hover:not(:disabled) {
-  background: #047857;
-  border-color: #065f46;
+  background: rgba(16, 185, 129, 0.24);
+  border-color: #10b981;
 }
 
 .btn-motor.stop {
-  background: #dc2626;
-  border-color: #b91c1c;
-  color: #ffffff;
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #dc2626;
 }
 
 .btn-motor.stop:hover:not(:disabled) {
-  background: #b91c1c;
-  border-color: #991b1b;
+  background: rgba(239, 68, 68, 0.24);
+  border-color: #ef4444;
 }
 
 .btn-motor:disabled {
