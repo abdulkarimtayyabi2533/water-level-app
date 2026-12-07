@@ -331,14 +331,17 @@ export function Dashboard() {
       <footer
         style={{
           textAlign: 'center',
-          padding: '18px 16px 24px',
+          padding: '20px 16px 26px',
+          fontFamily: 'var(--font-sans)',
           fontSize: '12px',
-          fontWeight: 500,
+          fontWeight: 600,
           color: '#0f172a',
-          letterSpacing: '0.02em',
+          letterSpacing: '0.05em',
+          borderTop: '1px solid var(--border-subtle)',
+          marginTop: '12px',
         }}
       >
-        Presented by A. Karim &amp; Nisar
+        Presented by <span style={{ fontWeight: 700 }}>A. Karim &amp; Nisar</span>
       </footer>
 
       {hwModalOpen && (
