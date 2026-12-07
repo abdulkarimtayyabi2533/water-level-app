@@ -169,7 +169,7 @@ export function Dashboard() {
         <div className="topbar-inner">
           <div className="brand-group">
             <div className="brand-mark">
-              <Droplet size={17} />
+              <Droplet size={20} />
             </div>
             <h1 className="brand-title">Smart Dual-Tank Water Control</h1>
           </div>
@@ -327,6 +327,19 @@ export function Dashboard() {
           isSimulationMode={isSimulationMode}
         />
       </main>
+
+      <footer
+        style={{
+          textAlign: 'center',
+          padding: '18px 16px 24px',
+          fontSize: '12px',
+          fontWeight: 500,
+          color: '#0f172a',
+          letterSpacing: '0.02em',
+        }}
+      >
+        Presented by A. Karim &amp; Nisar
+      </footer>
 
       {hwModalOpen && (
         <HardwareIntegrationModal
