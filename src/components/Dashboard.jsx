@@ -176,6 +176,21 @@ export function Dashboard() {
 
           <div className="topbar-controls">
             {renderConnectionBadge()}
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={() => {
+                if (commStatus.mode === COMM_MODE.HARDWARE_USB) {
+                  hardwareService.setMode(COMM_MODE.SIMULATION);
+                } else {
+                  hardwareService.setMode(COMM_MODE.HARDWARE_USB);
+                }
+              }}
+            >
+              {commStatus.mode === COMM_MODE.HARDWARE_USB
+                ? 'Disconnect USB'
+                : 'Connect USB OTG'}
+            </button>
           </div>
         </div>
       </header>
