@@ -176,26 +176,6 @@ export function Dashboard() {
 
           <div className="topbar-controls">
             {renderConnectionBadge()}
-
-            {isSimulationMode && (
-              <button
-                type="button"
-                className={`btn-ghost ${showTestControls ? 'active' : ''}`}
-                onClick={() => setShowTestControls((v) => !v)}
-              >
-                <FlaskConical size={14} />
-                Test Faults
-              </button>
-            )}
-
-            <button
-              type="button"
-              className="btn-ghost"
-              onClick={() => setHwModalOpen(true)}
-            >
-              <Settings2 size={14} />
-              Hardware
-            </button>
           </div>
         </div>
       </header>
